@@ -1,0 +1,8 @@
+syntax="proto2";
+
+import "comm/struct.proto";
+message MsgExample_1
+{
+	optional SubMsgExample submsg = 1;
+    repeated SubMsgExample submsg_list = 2;
+}

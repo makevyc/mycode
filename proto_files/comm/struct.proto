@@ -1,0 +1,45 @@
+syntax="proto2";
+
+import "comm/enum.proto";
+
+message SubMsgExample
+{
+	optional ENUM_EXAMPLE e_val		= 101;
+	repeated ENUM_EXAMPLE e_val_list = 102;
+
+	optional string str_val		= 201;
+	repeated string str_val_list	= 202;
+	
+	optional float float_val = 301;
+	repeated float float_val_list = 302;
+	
+    optional double double_val = 401;
+	repeated double double_val_list = 402;
+	
+	optional int32 int32_val = 501;
+	repeated int32 int32_val_list = 502;
+	optional sint32 sint32_val = 503;
+	repeated sint32 sint32_val_list = 504;
+	optional sfixed32 sfixed32_val = 505;
+	repeated sfixed32 sfixed32_val_list = 506;
+	
+	optional uint32 uint32_val = 601;
+	repeated uint32 uint32_val_list = 602;
+	optional fixed32 fixed32_val = 603;
+	repeated fixed32 fixed32_val_list = 604;
+	
+    optional int64 int64_val = 701;
+	repeated int64 int64_val_list = 702;
+	optional sint64 sint64_val = 703;
+	repeated sint64 sint64_val_list = 704;
+	optional sfixed64 sfixed64_val = 705;
+	repeated sfixed64 sfixed64_val_list = 706;
+	
+    optional uint64 uint64_val = 801;
+	repeated uint64 uint64_val_list = 802;
+	optional fixed64 fixed64_val = 803;
+	repeated fixed64 fixed64_val_list = 804;
+    
+    optional bool bool_val = 901;
+	repeated bool bool_val_list = 902;
+}

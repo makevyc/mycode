@@ -1,0 +1,9 @@
+syntax="proto2";
+
+enum ENUM_EXAMPLE
+{
+    ENUM_EXAMPLE_V1 = 1;
+    ENUM_EXAMPLE_V2 = 2;
+    ENUM_EXAMPLE_V3 = 3;
+	ENUM_EXAMPLE_V4 = 4;
+}
