@@ -1,37 +1,46 @@
 # protobuf_parser
 
 #### 项目介绍
-使用protobuf自带的反射功能，解析*.proto文件。实现了在不编译*.proto文件的情况下，调用message的序列化和反序列化功能。
+使用protobuf自带的反射功能，解析*.proto文件。实现了在不编译*.proto文件的情况下，对message进行取值，赋值，序列化，反序列化等操作。支持为win32和linux双平台。
 
 #### 软件架构
-软件架构说明
-
-
+本项目主要是对libprotobuf中原有的功能做了二次封装，提供能更加简单的接口。
 #### 安装教程
-
-1. xxxx
-2. xxxx
-3. xxxx
-
+主要代码都放在 protobuf_parser.h 和 protobuf_parser.cpp文件中，包含protobuf的头文件，链接libprotobuf库即可使用。所有代码都在VS2017和GCC8.1下编译通过。
 #### 使用说明
+// protobuf_parser demo
+int32_t main(int32_t argc, char * argv[])
+{
+    using namespace google::protobuf;
+    using namespace google::protobuf::compiler;
 
-1. xxxx
-2. xxxx
-3. xxxx
-
-#### 参与贡献
-
-1. Fork 本项目
-2. 新建 Feat_xxx 分支
-3. 提交代码
-4. 新建 Pull Request
-
-
-#### 码云特技
-
-1. 使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2. 码云官方博客 [blog.gitee.com](https://blog.gitee.com)
-3. 你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解码云上的优秀开源项目
-4. [GVP](https://gitee.com/gvp) 全称是码云最有价值开源项目，是码云综合评定出的优秀开源项目
-5. 码云官方提供的使用手册 [http://git.mydoc.io/](http://git.mydoc.io/)
-6. 码云封面人物是一档用来展示码云会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+    protobuf_parser pbpsr;
+    // 添加proto文件所在的路径，相当于调用protoc时指定--proto_path，可以添加多个路径
+    pbpsr.add_path("../proto_files");
+    {
+        // proto文件相对路径，相对于上面添加的proto路径
+        const std::string proto_file = "proto1/msg_1.proto";
+        if (false == pbpsr.parse_proto(proto_file))
+        {
+            std::cerr << "prase " << proto_file << " failed" << std::endl;
+            return -1;
+        }
+    }
+    {
+        // proto文件相对路径，相对于上面添加的proto路径
+        const std::string proto_file = "proto2/msg_2.proto";
+        if (false == pbpsr.parse_proto(proto_file))
+        {
+            std::cerr << "prase " << proto_file << " failed" << std::endl;
+            return -1;
+        }
+    }
+    // 创建一条消息
+    const std::string msg_name = "SubMsgExample";
+    Message * msg = pbpsr.create_msg(msg_name);
+    // 按照字段名，添加一个字段
+    pbpsr.add_int32(msg, "int32_val_list", 1);
+    // 按照字段id，添加一个字段
+    pbpsr.add_int32(msg, 502, 2);
+    dump_msg(msg); // 输出 : SubMsgExample{ int32_val_list: 1 int32_val_list: 2 }
+}
