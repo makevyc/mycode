@@ -7,6 +7,7 @@
 本项目主要是对libprotobuf中原有的功能做了二次封装，提供能更加简单的接口。
 #### 安装教程
 主要代码都放在 protobuf_parser.h 和 protobuf_parser.cpp文件中，包含protobuf的头文件，链接libprotobuf库即可使用。所有代码都在VS2017和GCC8.1下编译通过。
+在编译之前请先到 thirdparty/protobuf 目录下，运行build.bat或者build.sh,编译出本地的protobuf库。
 #### 使用说明
     using namespace google::protobuf;
     using namespace google::protobuf::compiler;
