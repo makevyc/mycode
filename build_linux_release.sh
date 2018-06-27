@@ -7,7 +7,7 @@ echo $PROTOC
 echo $PROTO_PATH
 
 if [ ! -d $CPP_OUT_PATH ]; then
-	mkdir -p &CPP_OUT_PATH
+	mkdir -p $CPP_OUT_PATH
 fi
 chmod +x $PROTOC
 
