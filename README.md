@@ -8,9 +8,6 @@
 #### 安装教程
 主要代码都放在 protobuf_parser.h 和 protobuf_parser.cpp文件中，包含protobuf的头文件，链接libprotobuf库即可使用。所有代码都在VS2017和GCC8.1下编译通过。
 #### 使用说明
-// protobuf_parser demo
-int32_t main(int32_t argc, char * argv[])
-{
     using namespace google::protobuf;
     using namespace google::protobuf::compiler;
     protobuf_parser pbpsr;
@@ -42,4 +39,4 @@ int32_t main(int32_t argc, char * argv[])
     // 按照字段id，添加一个字段
     pbpsr.add_int32(msg, 502, 2);
     dump_msg(msg); // 输出 : SubMsgExample{ int32_val_list: 1 int32_val_list: 2 }
-}
+
