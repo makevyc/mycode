@@ -13,7 +13,6 @@ int32_t main(int32_t argc, char * argv[])
 {
     using namespace google::protobuf;
     using namespace google::protobuf::compiler;
-
     protobuf_parser pbpsr;
     // 添加proto文件所在的路径，相当于调用protoc时指定--proto_path，可以添加多个路径
     pbpsr.add_path("../proto_files");
