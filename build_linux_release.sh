@@ -1,27 +1,32 @@
 #!/bin/bash
-WORKING_DIR=`pwd`
+WORKING_DIR=$(cd `dirname $0`; pwd)
 PROTOC=$WORKING_DIR/tools/protoc
-PROTO_PATH=$WORKING_DIR/proto
-PROTO_PATH2=$WORKING_DIR/proto2
+PROTO_PATH=$WORKING_DIR/proto_files
 CPP_OUT_PATH=$WORKING_DIR/src/pb
+echo $PROTOC
+echo $PROTO_PATH
 
 if [ ! -d $CPP_OUT_PATH ]; then
 	mkdir -p &CPP_OUT_PATH
 fi
-
 chmod +x $PROTOC
-proto_lists=`ls $PROTO_PATH`
-for file in $proto_lists
+
+for file in `ls $PROTO_PATH/comm`
 do
 	echo $file
-	$PROTOC --proto_path=$PROTO_PATH --cpp_out=$CPP_OUT_PATH $file
+	$PROTOC --proto_path=$PROTO_PATH --cpp_out=$CPP_OUT_PATH comm/$file
 done
 
-proto_lists=`ls $PROTO_PATH2`
-for file in $proto_lists
+for file in `ls $PROTO_PATH/proto1`
 do
 	echo $file
-	$PROTOC --proto_path=$PROTO_PATH2 --proto_path=$PROTO_PATH --cpp_out=$CPP_OUT_PATH $file
+	$PROTOC --proto_path=$PROTO_PATH --cpp_out=$CPP_OUT_PATH proto1/$file
+done
+
+for file in `ls $PROTO_PATH/proto2`
+do
+	echo $file
+	$PROTOC --proto_path=$PROTO_PATH --cpp_out=$CPP_OUT_PATH proto2/$file
 done
 
 SRC_DIR=$WORKING_DIR/src
